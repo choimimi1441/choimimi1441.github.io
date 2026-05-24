@@ -1,0 +1,288 @@
+:root {
+  --bg: #ffffff;
+  --text: #202124;
+  --muted: #666b73;
+  --line: #e7e9ee;
+  --accent: #1d4ed8;
+  --accent-soft: #eef4ff;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 56px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+}
+
+.menu-button {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.brand {
+  flex: 0 0 auto;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.desktop-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.side-nav {
+  position: fixed;
+  top: 56px;
+  bottom: 0;
+  left: 0;
+  width: 190px;
+  padding: 30px 24px;
+  border-right: 1px solid var(--line);
+  background: #fbfcfe;
+}
+
+.side-nav a {
+  display: block;
+  padding: 7px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.side-nav a:hover {
+  color: var(--accent);
+}
+
+.page {
+  width: min(860px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 92px 0 80px 150px;
+}
+
+.section {
+  padding: 28px 0 34px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 74px;
+}
+
+.hero {
+  padding-top: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 4px;
+  font-size: 44px;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 22px;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+h3 {
+  margin-bottom: 6px;
+  font-size: 19px;
+  line-height: 1.38;
+}
+
+p {
+  margin-bottom: 14px;
+}
+
+ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+.roman-name {
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 18px 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contact-line a,
+.blog-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 24px;
+  padding: 4px 0 22px;
+}
+
+.entry + .entry {
+  padding-top: 20px;
+  border-top: 1px dashed var(--line);
+}
+
+.entry.compact {
+  align-items: start;
+}
+
+.entry time {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.meta {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.skill-group {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.skill-group:first-of-type {
+  border-top: 0;
+}
+
+.skill-group h3,
+.skill-group p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 980px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-button {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .side-nav {
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+    box-shadow: 12px 0 30px rgba(31, 41, 55, 0.08);
+  }
+
+  .side-nav.open {
+    transform: translateX(0);
+  }
+
+  .page {
+    width: min(760px, calc(100% - 40px));
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .page {
+    width: calc(100% - 32px);
+    padding-top: 78px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .entry time {
+    text-align: left;
+  }
+
+  .skill-group {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
